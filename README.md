@@ -6,7 +6,7 @@ Project Tugas Rancang Dasar-Dasar Pemrograman.
 - Victor Gilbert Danielo Waliana (672020110)
 - Laurensius Landung Rakamantyo Casillas (672026083)
 - Alven Faith Pelealu (672026079)
-- Anggota 4
+- Gerald Natanael Maringka (672026078)
 
 ## Bahasa Pemrograman
 C
