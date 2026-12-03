@@ -13,24 +13,34 @@ struct Tamu {
 struct Tamu tamu[MAX];
 int jumlahTamu = 0;
 
-// Membaca angka
-int inputAngka() {
+// ===================== DEKLARASI FUNGSI =====================
+int inputAngka(void);
+void tambahTamu(void);
+void lihatTamu(void);
+void ubahLamaMenginap(void);
+void checkoutTamu(void);
+void tampilkanMenuFiturHotel(void);
+void fiturHotel(void);
+
+// ===================== MEMBACA ANGKA =====================
+int inputAngka(void) {
     char input[100];
     int angka;
+    char sisa;
 
     if (fgets(input, sizeof(input), stdin) == NULL) {
         return -1;
     }
 
-    if (sscanf(input, "%d", &angka) != 1) {
+    if (sscanf(input, "%d %c", &angka, &sisa) != 1) {
         return -1;
     }
 
     return angka;
 }
 
-// Tambah tamu
-void tambahTamu() {
+// ===================== TAMBAH TAMU =====================
+void tambahTamu(void) {
     if (jumlahTamu >= MAX) {
         printf("\nData tamu sudah penuh!\n");
         return;
@@ -39,7 +49,10 @@ void tambahTamu() {
     printf("\n=== TAMBAH TAMU ===\n");
 
     printf("Nama Tamu       : ");
-    fgets(tamu[jumlahTamu].nama, 100, stdin);
+
+    if (fgets(tamu[jumlahTamu].nama, 100, stdin) == NULL) {
+        return;
+    }
 
     tamu[jumlahTamu].nama[
         strcspn(tamu[jumlahTamu].nama, "\n")
@@ -82,8 +95,8 @@ void tambahTamu() {
     printf("\nTamu berhasil ditambahkan!\n");
 }
 
-// Lihat semua tamu
-void lihatTamu() {
+// ===================== LIHAT SEMUA TAMU =====================
+void lihatTamu(void) {
     printf("\n========== DATA TAMU ==========\n");
 
     if (jumlahTamu == 0) {
@@ -105,8 +118,8 @@ void lihatTamu() {
     }
 }
 
-// Ubah lama menginap
-void ubahLamaMenginap() {
+// ===================== UBAH LAMA MENGINAP =====================
+void ubahLamaMenginap(void) {
     int kamar, ditemukan = 0;
 
     printf("\n=== UBAH LAMA MENGINAP ===\n");
@@ -143,8 +156,8 @@ void ubahLamaMenginap() {
     }
 }
 
-// Check-out / hapus tamu
-void checkoutTamu() {
+// ===================== CHECK-OUT / HAPUS TAMU =====================
+void checkoutTamu(void) {
     int kamar, ditemukan = 0;
 
     printf("\n=== CHECK-OUT TAMU ===\n");
@@ -176,8 +189,8 @@ void checkoutTamu() {
     }
 }
 
-// Menu utama
-void tampilkanMenu() {
+// ===================== TAMPILKAN MENU HOTEL =====================
+void tampilkanMenuFiturHotel(void) {
     printf("\n");
     printf("========================================\n");
     printf("         PROGRAM HOTEL SEDERHANA        \n");
@@ -186,22 +199,17 @@ void tampilkanMenu() {
     printf("2. Lihat Semua Tamu\n");
     printf("3. Ubah Lama Menginap\n");
     printf("4. Check-Out / Hapus Tamu\n");
-    printf("5. Keluar\n");
+    printf("5. Kembali ke Menu Hotel\n");
     printf("========================================\n");
     printf("Pilih menu: ");
 }
 
-// Program utama
-int main() {
-
-    #ifdef _WIN32
-        system("color 1F");
-    #endif
-
+// ===================== FUNGSI FITUR HOTEL =====================
+void fiturHotel(void) {
     int pilihan;
 
     do {
-        tampilkanMenu();
+        tampilkanMenuFiturHotel();
 
         pilihan = inputAngka();
 
@@ -223,14 +231,12 @@ int main() {
                 break;
 
             case 5:
-                printf("\nTerima kasih telah menggunakan program!\n");
-                break;
+                printf("\nKembali ke Menu Hotel...\n");
+                return;
 
             default:
                 printf("\nPilihan tidak valid! Silakan coba lagi.\n");
         }
 
     } while (pilihan != 5);
-
-    return 0;
 }
