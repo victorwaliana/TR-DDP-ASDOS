@@ -214,7 +214,7 @@ void hotel() {
 // ===================== KELUAR =====================
 void keluar() {
     system("cls");
-    printf("\nTERIMA KASIH GUYS\n#FTI UKSW 2026\n");
+    printf("\nTERIMA KASIH GUYS\n#FTI\n");
     for (int i = 3; i >= 1; i--) {
         printf("Closing in %d seconds\n", i);
         Sleep(1000);
