@@ -94,7 +94,14 @@ void rumahPola(void) {
 
         // Input tinggi rumah
         printf("Tentukan Tinggi       : ");
-        scanf("%d", &tinggi);
+
+    if (scanf("%d", &tinggi) != 1) {
+    printf("Input harus berupa angka!\n");
+
+        while (getchar() != '\n');
+
+        continue;
+    }
 
         // Validasi tinggi
         if (tinggi < 1 || tinggi > 10) {
