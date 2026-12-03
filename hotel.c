@@ -4,6 +4,9 @@
 
 #define MAX 100
 
+// ==========================================
+// STRUKTUR DATA TAMU
+// ==========================================
 struct Tamu {
     char nama[100];
     int nomorKamar;
@@ -13,7 +16,9 @@ struct Tamu {
 struct Tamu tamu[MAX];
 int jumlahTamu = 0;
 
-// ===================== DEKLARASI FUNGSI =====================
+// ==========================================
+// DEKLARASI FUNGSI
+// ==========================================
 int inputAngka(void);
 void tambahTamu(void);
 void lihatTamu(void);
@@ -22,7 +27,9 @@ void checkoutTamu(void);
 void tampilkanMenuFiturHotel(void);
 void fiturHotel(void);
 
-// ===================== MEMBACA ANGKA =====================
+// ==========================================
+// MEMBACA ANGKA
+// ==========================================
 int inputAngka(void) {
     char input[100];
     int angka;
@@ -39,7 +46,9 @@ int inputAngka(void) {
     return angka;
 }
 
-// ===================== TAMBAH TAMU =====================
+// ==========================================
+// FUNGSI 1: TAMBAH TAMU
+// ==========================================
 void tambahTamu(void) {
     if (jumlahTamu >= MAX) {
         printf("\nData tamu sudah penuh!\n");
@@ -95,7 +104,9 @@ void tambahTamu(void) {
     printf("\nTamu berhasil ditambahkan!\n");
 }
 
-// ===================== LIHAT SEMUA TAMU =====================
+// ==========================================
+// FUNGSI 2: LIHAT SEMUA TAMU
+// ==========================================
 void lihatTamu(void) {
     printf("\n========== DATA TAMU ==========\n");
 
@@ -118,20 +129,36 @@ void lihatTamu(void) {
     }
 }
 
-// ===================== UBAH LAMA MENGINAP =====================
+// ==========================================
+// FUNGSI 3: UBAH LAMA MENGINAP
+// ==========================================
 void ubahLamaMenginap(void) {
-    int kamar, ditemukan = 0;
+    int kamar;
+    int ditemukan = 0;
+
+    if (jumlahTamu == 0) {
+        printf("\nBelum ada data tamu untuk diubah.\n");
+        return;
+    }
 
     printf("\n=== UBAH LAMA MENGINAP ===\n");
-
     printf("Masukkan Nomor Kamar : ");
+
     kamar = inputAngka();
+
+    if (kamar <= 0) {
+        printf("Nomor kamar tidak valid!\n");
+        return;
+    }
 
     for (int i = 0; i < jumlahTamu; i++) {
         if (tamu[i].nomorKamar == kamar) {
+
             ditemukan = 1;
 
-            printf("Nama Tamu            : %s\n", tamu[i].nama);
+            printf("Nama Tamu            : %s\n",
+                   tamu[i].nama);
+
             printf("Lama Menginap Lama   : %d Hari\n",
                    tamu[i].lamaMenginap);
 
@@ -156,21 +183,38 @@ void ubahLamaMenginap(void) {
     }
 }
 
-// ===================== CHECK-OUT / HAPUS TAMU =====================
+// ==========================================
+// FUNGSI 4: CHECK-OUT / HAPUS TAMU
+// ==========================================
 void checkoutTamu(void) {
-    int kamar, ditemukan = 0;
+    int kamar;
+    int ditemukan = 0;
+
+    if (jumlahTamu == 0) {
+        printf("\nBelum ada data tamu untuk Check-Out.\n");
+        return;
+    }
 
     printf("\n=== CHECK-OUT TAMU ===\n");
-
     printf("Masukkan Nomor Kamar : ");
+
     kamar = inputAngka();
+
+    if (kamar <= 0) {
+        printf("Nomor kamar tidak valid!\n");
+        return;
+    }
 
     for (int i = 0; i < jumlahTamu; i++) {
         if (tamu[i].nomorKamar == kamar) {
+
             ditemukan = 1;
 
-            printf("\nNama Tamu    : %s\n", tamu[i].nama);
-            printf("Nomor Kamar  : %d\n", tamu[i].nomorKamar);
+            printf("\nNama Tamu    : %s\n",
+                   tamu[i].nama);
+
+            printf("Nomor Kamar  : %d\n",
+                   tamu[i].nomorKamar);
 
             // Menghapus data dengan menggeser array
             for (int j = i; j < jumlahTamu - 1; j++) {
@@ -189,7 +233,9 @@ void checkoutTamu(void) {
     }
 }
 
-// ===================== TAMPILKAN MENU HOTEL =====================
+// ==========================================
+// MENAMPILKAN MENU PENGELOLAAN TAMU
+// ==========================================
 void tampilkanMenuFiturHotel(void) {
     printf("\n");
     printf("========================================\n");
@@ -204,7 +250,9 @@ void tampilkanMenuFiturHotel(void) {
     printf("Pilih menu: ");
 }
 
-// ===================== FUNGSI FITUR HOTEL =====================
+// ==========================================
+// FUNGSI MENU PENGELOLAAN TAMU
+// ==========================================
 void fiturHotel(void) {
     int pilihan;
 
