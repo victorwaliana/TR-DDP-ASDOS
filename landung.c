@@ -1,24 +1,51 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
-// Deklarasi fungsi milik teman 3
-void fiturHotel(void);
+#define MAX_TAMU 50
+#define HARGA_PER_MALAM 350000 // Tarif per malam (Rp 350.000)
+
+// Struktur data tamu
+struct Tamu {
+    int noKamar;
+    char nama[50];
+    int lamaMenginap;
+    long totalBiaya;
+};
+
+// Variabel global untuk menampung data
+struct Tamu daftarTamu[MAX_TAMU];
+int jumlahTamu = 0;
 
 // ==========================================
-// FUNGSI AUTHOR
+// DEKLARASI FUNGSI
 // ==========================================
-void infoAuthor(void) {
-    printf("\n============================================\n");
-    printf("               TENTANG AUTHOR\n");
-    printf("============================================\n");
-    printf("Nama Pembuat : [Laurensius Landung R.C]\n");
-    printf("NIM          : [672026083]\n");
-    printf("Kelas / Prodi: [Teknik Informatika]\n");
-    printf("Mata Kuliah  : DDP / Bahasa C\n");
-    printf("============================================\n");
+void menuHotel(void);
+void tampilkanMenuUtama(void);
+void fungsiTambahTamu(void);
+void fungsiLihatSemuaTamu(void);
+void fungsiUbahLamaMenginap(void);
+void fungsiCheckOutTamu(void);
+void fungsiAuthor(void);
+int inputAngka(void);
 
-    printf("Tekan Enter untuk kembali ke menu utama...");
-    getchar();
+// ==========================================
+// MEMBACA INPUT ANGKA
+// ==========================================
+int inputAngka(void) {
+    char input[100];
+    int angka;
+    char sisa;
+
+    if (fgets(input, sizeof(input), stdin) == NULL) {
+        return -1;
+    }
+
+    if (sscanf(input, "%d %c", &angka, &sisa) != 1) {
+        return -1;
+    }
+
+    return angka;
 }
 
 // ==========================================
@@ -28,37 +55,262 @@ void menuHotel(void) {
     int pilihan;
 
     do {
-        printf("\n=========================================\n");
-        printf("               MENU HOTEL               \n");
-        printf("=========================================\n");
-        printf("1. Pengelolaan Tamu\n");
-        printf("2. Kembali ke Menu Utama\n");
-        printf("-----------------------------------------\n");
-        printf("Pilih menu (1-2): ");
+        tampilkanMenuUtama();
 
-        if (scanf("%d", &pilihan) != 1) {
-            printf("\n[!] Masukkan angka yang benar!\n");
-
-            while (getchar() != '\n');
-
-            continue;
-        }
+        printf("Pilih menu (1-6): ");
+        pilihan = inputAngka();
 
         switch (pilihan) {
             case 1:
-                // Membersihkan Enter sebelum masuk ke fitur teman 3
-                while (getchar() != '\n');
-
-                fiturHotel();
+                fungsiTambahTamu();
                 break;
 
             case 2:
+                fungsiLihatSemuaTamu();
+                break;
+
+            case 3:
+                fungsiUbahLamaMenginap();
+                break;
+
+            case 4:
+                fungsiCheckOutTamu();
+                break;
+
+            case 5:
+                fungsiAuthor();
+                break;
+
+            case 6:
                 printf("\nKembali ke Menu Utama...\n");
                 return;
 
             default:
-                printf("\n[!] Pilihan tidak tersedia!\n");
+                printf("\n[!] Pilihan tidak valid. Silakan pilih angka 1-6.\n");
         }
 
-    } while (pilihan != 2);
+    } while (pilihan != 6);
+}
+
+// ==========================================
+// FUNGSI MENAMPILKAN MENU
+// ==========================================
+void tampilkanMenuUtama(void) {
+    printf("\n============================================\n");
+    printf("      SISTEM RESERVASI & TAMU HOTEL\n");
+    printf("============================================\n");
+    printf("1. Tambah Tamu\n");
+    printf("2. Lihat Semua Tamu\n");
+    printf("3. Ubah Lama Menginap\n");
+    printf("4. Check-Out / Hapus Tamu\n");
+    printf("5. Author\n");
+    printf("6. Kembali ke Menu Utama\n");
+    printf("--------------------------------------------\n");
+}
+
+// ==========================================
+// FUNGSI 1: TAMBAH TAMU
+// ==========================================
+void fungsiTambahTamu(void) {
+    if (jumlahTamu >= MAX_TAMU) {
+        printf("\n[!] Kapasitas hotel sudah penuh!\n");
+        return;
+    }
+
+    struct Tamu t;
+
+    printf("\n--- TAMBAH TAMU BARU ---\n");
+
+    printf("Nomor Kamar   : ");
+    t.noKamar = inputAngka();
+
+    if (t.noKamar <= 0) {
+        printf("[!] Nomor kamar tidak valid!\n");
+        return;
+    }
+
+    for (int i = 0; i < jumlahTamu; i++) {
+        if (daftarTamu[i].noKamar == t.noKamar) {
+            printf("[!] Maaf, kamar nomor %d sudah terisi.\n", t.noKamar);
+            return;
+        }
+    }
+
+    printf("Nama Tamu     : ");
+
+    if (fgets(t.nama, sizeof(t.nama), stdin) == NULL) {
+        return;
+    }
+
+    t.nama[strcspn(t.nama, "\n")] = '\0';
+
+    if (strlen(t.nama) == 0) {
+        printf("[!] Nama tamu tidak boleh kosong!\n");
+        return;
+    }
+
+    printf("Lama Menginap (malam): ");
+    t.lamaMenginap = inputAngka();
+
+    if (t.lamaMenginap <= 0) {
+        printf("[!] Lama menginap tidak valid!\n");
+        return;
+    }
+
+    t.totalBiaya = (long)t.lamaMenginap * HARGA_PER_MALAM;
+
+    daftarTamu[jumlahTamu] = t;
+    jumlahTamu++;
+
+    printf("[v] Tamu berhasil ditambahkan! Total biaya: Rp %ld\n",
+           t.totalBiaya);
+}
+
+// ==========================================
+// FUNGSI 2: LIHAT SEMUA TAMU
+// ==========================================
+void fungsiLihatSemuaTamu(void) {
+    printf("\n--- DAFTAR TAMU MENGINAP ---\n");
+
+    if (jumlahTamu == 0) {
+        printf("Belum ada tamu yang terdaftar.\n");
+        return;
+    }
+
+    printf("%-10s | %-20s | %-12s | %-15s\n",
+           "No Kamar", "Nama Tamu", "Lama (Malam)", "Total Biaya");
+
+    printf("-----------------------------------------------------------------\n");
+
+    for (int i = 0; i < jumlahTamu; i++) {
+        printf("%-10d | %-20s | %-12d | Rp %-12ld\n",
+               daftarTamu[i].noKamar,
+               daftarTamu[i].nama,
+               daftarTamu[i].lamaMenginap,
+               daftarTamu[i].totalBiaya);
+    }
+}
+
+// ==========================================
+// FUNGSI 3: UBAH LAMA MENGINAP
+// ==========================================
+void fungsiUbahLamaMenginap(void) {
+    if (jumlahTamu == 0) {
+        printf("\n[!] Tidak ada data tamu untuk diubah.\n");
+        return;
+    }
+
+    int cariKamar;
+    int ditemukan = 0;
+
+    printf("\n--- UBAH LAMA MENGINAP ---\n");
+    printf("Masukkan Nomor Kamar tamu: ");
+
+    cariKamar = inputAngka();
+
+    if (cariKamar <= 0) {
+        printf("[!] Nomor kamar tidak valid!\n");
+        return;
+    }
+
+    for (int i = 0; i < jumlahTamu; i++) {
+        if (daftarTamu[i].noKamar == cariKamar) {
+
+            printf("Tamu ditemukan: %s (Lama menginap saat ini: %d malam)\n",
+                   daftarTamu[i].nama,
+                   daftarTamu[i].lamaMenginap);
+
+            printf("Masukkan lama menginap baru (malam): ");
+
+            int lamaBaru = inputAngka();
+
+            if (lamaBaru <= 0) {
+                printf("[!] Lama menginap tidak valid!\n");
+                return;
+            }
+
+            daftarTamu[i].lamaMenginap = lamaBaru;
+
+            daftarTamu[i].totalBiaya =
+                (long)daftarTamu[i].lamaMenginap * HARGA_PER_MALAM;
+
+            printf("[v] Data berhasil diperbarui! Total biaya baru: Rp %ld\n",
+                   daftarTamu[i].totalBiaya);
+
+            ditemukan = 1;
+            break;
+        }
+    }
+
+    if (!ditemukan) {
+        printf("[!] Kamar nomor %d tidak ditemukan.\n", cariKamar);
+    }
+}
+
+// ==========================================
+// FUNGSI 4: CHECK-OUT / HAPUS TAMU
+// ==========================================
+void fungsiCheckOutTamu(void) {
+    if (jumlahTamu == 0) {
+        printf("\n[!] Tidak ada data tamu untuk Check-Out.\n");
+        return;
+    }
+
+    int cariKamar;
+    int ditemukan = 0;
+
+    printf("\n--- CHECK-OUT / HAPUS TAMU ---\n");
+    printf("Masukkan Nomor Kamar yang akan Check-Out: ");
+
+    cariKamar = inputAngka();
+
+    if (cariKamar <= 0) {
+        printf("[!] Nomor kamar tidak valid!\n");
+        return;
+    }
+
+    for (int i = 0; i < jumlahTamu; i++) {
+        if (daftarTamu[i].noKamar == cariKamar) {
+
+            printf("\nDetail Check-Out:\n");
+            printf("Nama Tamu    : %s\n", daftarTamu[i].nama);
+            printf("Total Tagihan: Rp %ld\n", daftarTamu[i].totalBiaya);
+
+            // Menghapus data dengan menggeser array
+            for (int j = i; j < jumlahTamu - 1; j++) {
+                daftarTamu[j] = daftarTamu[j + 1];
+            }
+
+            jumlahTamu--;
+
+            ditemukan = 1;
+
+            printf("[v] Tamu kamar %d berhasil Check-Out dan dihapus dari daftar.\n",
+                   cariKamar);
+
+            break;
+        }
+    }
+
+    if (!ditemukan) {
+        printf("[!] Kamar nomor %d tidak ditemukan.\n", cariKamar);
+    }
+}
+
+// ==========================================
+// FUNGSI 5: AUTHOR
+// ==========================================
+void fungsiAuthor(void) {
+    printf("\n============================================\n");
+    printf("               TENTANG AUTHOR\n");
+    printf("============================================\n");
+    printf("Nama Pembuat : [Laurensius Landung R.C]\n");
+    printf("NIM          : [672026083]\n");
+    printf("Kelas / Prodi: [Teknik Informatika]\n");
+    printf("Mata Kuliah  : DDP / Bahasa C\n");
+    printf("============================================\n");
+
+    printf("Tekan Enter untuk kembali ke menu hotel...");
+
+    getchar();
 }
