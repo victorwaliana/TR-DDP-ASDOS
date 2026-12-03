@@ -5,55 +5,67 @@
 #include <windows.h>
 
 // ===================== DEKLARASI FUNGSI =====================
-void clearInputBuffer();
-void waitForEnter();
-int readInt();
-void animasiLoading();
+void clearInputBuffer(void);
+void waitForEnter(void);
+int readInt(void);
+void animasiLoading(void);
 
-void opsi();
-void suit();
-void bendera();
-void rumahPola();
-void author();
-void hotel();
-void keluar();
+void opsi(void);
+void suit(void);
+void bendera(void);
+void rumahPola(void);
+void infoAuthor(void);
+void menuHotel(void);
+void keluar(void);
 
 // ===================== FUNGSI HELPER =====================
-void clearInputBuffer() {
+void clearInputBuffer(void) {
     int c;
     while ((c = getchar()) != '\n' && c != EOF);
 }
 
-void waitForEnter() {
+void waitForEnter(void) {
     getchar();
 }
 
-int readInt() {
+int readInt(void) {
     char buf[100];
     if (!fgets(buf, sizeof(buf), stdin)) return -1;
+
     char *endptr;
     long val = strtol(buf, &endptr, 10);
-    while (*endptr == ' ' || *endptr == '\t') endptr++;
-    if (endptr == buf || (*endptr != '\n' && *endptr != '\0')) return -1;
+
+    while (*endptr == ' ' || *endptr == '\t') {
+        endptr++;
+    }
+
+    if (endptr == buf || (*endptr != '\n' && *endptr != '\0')) {
+        return -1;
+    }
+
     return (int)val;
 }
 
-void animasiLoading() {
+void animasiLoading(void) {
     system("cls");
     printf("\n\n\n\n\n\n\n\n\n\n\n\n\t\t\t\t\t\tLoading");
+
     for (int i = 0; i < 3; i++) {
         printf(".");
         Sleep(300);
     }
+
     system("cls");
 }
 
 // ===================== MENU UTAMA =====================
-void opsi() {
+void opsi(void) {
     int pil;
+
     while (1) {
         system("cls");
         system("color 1f");
+
         printf("\n\n\n\n\n\n\n\n");
         printf("\t\t\t\t\t*******************************************************\n");
         printf("\t\t\t\t\t*                      KELOMPOK                       *\n");
@@ -66,6 +78,7 @@ void opsi() {
         printf("\t\t\t\t\t* 6. Exit                                             *\n");
         printf("\t\t\t\t\t*******************************************************\n");
         printf("\t\t\t\t\tPilihan : ");
+
         pil = readInt();
 
         switch (pil) {
@@ -73,26 +86,32 @@ void opsi() {
                 animasiLoading();
                 suit();
                 break;
+
             case 2:
                 animasiLoading();
                 bendera();
                 break;
+
             case 3:
                 animasiLoading();
                 rumahPola();
                 break;
+
             case 4:
                 animasiLoading();
-                author();
+                infoAuthor();
                 break;
+
             case 5:
                 animasiLoading();
-                hotel();
+                menuHotel();
                 break;
+
             case 6:
                 animasiLoading();
                 keluar();
                 return;
+
             default:
                 printf("\t\t\t\t\tPilihan tidak tersedia, coba lagi.");
                 Sleep(1000);
@@ -101,19 +120,21 @@ void opsi() {
 }
 
 // ===================== BATU GUNTING KERTAS =====================
-void suit() {
-    srand(time(NULL));
+void suit(void) {
+    srand((unsigned int)time(NULL));
     char mainLagi = 'y';
 
     while (mainLagi == 'y' || mainLagi == 'Y') {
         system("cls");
         system("color 3f");
+
         printf("\n=== BATU GUNTING KERTAS ===\n");
         printf("1 untuk Batu\n");
         printf("2 untuk Kertas\n");
         printf("3 untuk Gunting\n");
         printf("9 untuk keluar\n");
         printf("Kamu mau pake apa? : ");
+
         int pil = readInt();
 
         if (pil == 9) {
@@ -121,6 +142,7 @@ void suit() {
             Sleep(1000);
             return;
         }
+
         if (pil < 1 || pil > 3) {
             printf("\nPilihan tidak valid!\n");
             Sleep(1000);
@@ -128,21 +150,28 @@ void suit() {
         }
 
         int komp = (rand() % 3) + 1;
+
         printf("\n");
 
         if (pil == komp) {
             printf("Yahh... Seri nih...\n");
-        } else if (pil == 1 && komp == 2) {
+        }
+        else if (pil == 1 && komp == 2) {
             printf("Komputer: Kertas!\nAnda kalah...\n");
-        } else if (pil == 1 && komp == 3) {
+        }
+        else if (pil == 1 && komp == 3) {
             printf("Komputer: Gunting!\nAnda Menang...\n");
-        } else if (pil == 2 && komp == 1) {
+        }
+        else if (pil == 2 && komp == 1) {
             printf("Komputer: Batu!\nAnda Menang...\n");
-        } else if (pil == 2 && komp == 3) {
+        }
+        else if (pil == 2 && komp == 3) {
             printf("Komputer: Gunting!\nAnda Kalah...\n");
-        } else if (pil == 3 && komp == 1) {
+        }
+        else if (pil == 3 && komp == 1) {
             printf("Komputer: Batu!\nAnda Kalah...\n");
-        } else if (pil == 3 && komp == 2) {
+        }
+        else if (pil == 3 && komp == 2) {
             printf("Komputer: Kertas!\nAnda Menang...\n");
         }
 
@@ -150,22 +179,27 @@ void suit() {
             printf("\nMau main lagi? (y/t): ");
             scanf(" %c", &mainLagi);
             clearInputBuffer();
-            if (mainLagi == 'y' || mainLagi == 'Y' || mainLagi == 't' || mainLagi == 'T') {
+
+            if (mainLagi == 'y' || mainLagi == 'Y' ||
+                mainLagi == 't' || mainLagi == 'T') {
                 break;
             }
+
             printf("Pilihan tidak valid!\n");
         }
     }
 }
 
 // ===================== BENDERA =====================
-void bendera() {
+void bendera(void) {
     system("cls");
     system("color 0f");
+
     printf("================================\n");
     printf("=           Bendera            =\n");
     printf("================================\n");
     printf("Masukkan tinggi bendera: ");
+
     int t = readInt();
 
     if (t <= 0) {
@@ -175,20 +209,26 @@ void bendera() {
     }
 
     printf("\n");
+
     // Bagian Pink (Atas)
     for (int i = 0; i < t; i++) {
         printf("\033[1;35m");
+
         for (int j = 0; j < t * 3; j++) {
             printf("*");
         }
+
         printf("\n");
     }
+
     // Bagian Hitam (Bawah)
     for (int i = 0; i < t; i++) {
         printf("\033[1;30m");
+
         for (int j = 0; j < t * 3; j++) {
             printf("*");
         }
+
         printf("\n");
     }
 
@@ -196,33 +236,13 @@ void bendera() {
     waitForEnter();
 }
 
-// ===================== RUMAH POLA (KOSONG) =====================
-void rumahPola() {
-
-}
-
-// ===================== AUTHOR (KOSONG) =====================
-void author() {
-
-}
-
-// ===================== HOTEL (KOSONG) =====================
-void hotel() {
-
-}
-
 // ===================== KELUAR =====================
-void keluar() {
+void keluar(void) {
     system("cls");
     printf("\nTERIMA KASIH GUYS\n#FTI\n");
+
     for (int i = 3; i >= 1; i--) {
         printf("Closing in %d seconds\n", i);
         Sleep(1000);
     }
-}
-
-// ===================== MAIN =====================
-int main() {
-    opsi();
-    return 0;
 }
