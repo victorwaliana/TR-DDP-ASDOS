@@ -4,7 +4,10 @@
 #include <time.h>
 #include <windows.h>
 
-// ===================== DEKLARASI FUNGSI =====================
+// ==========================================
+// DEKLARASI FUNGSI
+// ==========================================
+
 void clearInputBuffer(void);
 void waitForEnter(void);
 int readInt(void);
@@ -18,22 +21,33 @@ void infoAuthor(void);
 void menuHotel(void);
 void keluar(void);
 
-// ===================== FUNGSI HELPER =====================
+// ==========================================
+// FUNGSI HELPER
+// ==========================================
+
+// Membersihkan input buffer
 void clearInputBuffer(void) {
     int c;
+
     while ((c = getchar()) != '\n' && c != EOF);
 }
 
+// Menunggu pengguna menekan Enter
 void waitForEnter(void) {
     getchar();
 }
 
+// Membaca input angka
 int readInt(void) {
     char buf[100];
-    if (!fgets(buf, sizeof(buf), stdin)) return -1;
-
     char *endptr;
-    long val = strtol(buf, &endptr, 10);
+    long val;
+
+    if (!fgets(buf, sizeof(buf), stdin)) {
+        return -1;
+    }
+
+    val = strtol(buf, &endptr, 10);
 
     while (*endptr == ' ' || *endptr == '\t') {
         endptr++;
@@ -46,8 +60,13 @@ int readInt(void) {
     return (int)val;
 }
 
+// ==========================================
+// ANIMASI LOADING
+// ==========================================
+
 void animasiLoading(void) {
     system("cls");
+
     printf("\n\n\n\n\n\n\n\n\n\n\n\n\t\t\t\t\t\tLoading");
 
     for (int i = 0; i < 3; i++) {
@@ -58,7 +77,10 @@ void animasiLoading(void) {
     system("cls");
 }
 
-// ===================== MENU UTAMA =====================
+// ==========================================
+// MENU UTAMA
+// ==========================================
+
 void opsi(void) {
     int pil;
 
@@ -82,6 +104,7 @@ void opsi(void) {
         pil = readInt();
 
         switch (pil) {
+
             case 1:
                 animasiLoading();
                 suit();
@@ -95,6 +118,7 @@ void opsi(void) {
             case 3:
                 animasiLoading();
                 rumahPola();
+                clearInputBuffer();
                 break;
 
             case 4:
@@ -119,12 +143,17 @@ void opsi(void) {
     }
 }
 
-// ===================== BATU GUNTING KERTAS =====================
+// ==========================================
+// BATU GUNTING KERTAS
+// ==========================================
+
 void suit(void) {
     srand((unsigned int)time(NULL));
+
     char mainLagi = 'y';
 
     while (mainLagi == 'y' || mainLagi == 'Y') {
+
         system("cls");
         system("color 3f");
 
@@ -176,8 +205,10 @@ void suit(void) {
         }
 
         while (1) {
+
             printf("\nMau main lagi? (y/t): ");
             scanf(" %c", &mainLagi);
+
             clearInputBuffer();
 
             if (mainLagi == 'y' || mainLagi == 'Y' ||
@@ -190,10 +221,15 @@ void suit(void) {
     }
 }
 
-// ===================== BENDERA =====================
+// ==========================================
+// BENDERA
+// ==========================================
+
 void bendera(void) {
     system("cls");
-    system("color 0f");
+
+    // Menggunakan latar putih agar warna hitam terlihat
+    system("color F0");
 
     printf("================================\n");
     printf("=           Bendera            =\n");
@@ -212,6 +248,7 @@ void bendera(void) {
 
     // Bagian Pink (Atas)
     for (int i = 0; i < t; i++) {
+
         printf("\033[1;35m");
 
         for (int j = 0; j < t * 3; j++) {
@@ -223,6 +260,7 @@ void bendera(void) {
 
     // Bagian Hitam (Bawah)
     for (int i = 0; i < t; i++) {
+
         printf("\033[1;30m");
 
         for (int j = 0; j < t * 3; j++) {
@@ -232,13 +270,19 @@ void bendera(void) {
         printf("\n");
     }
 
+    // Mengembalikan warna terminal
     printf("\033[0m\nPress Enter to Continue. . .");
+
     waitForEnter();
 }
 
-// ===================== KELUAR =====================
+// ==========================================
+// KELUAR
+// ==========================================
+
 void keluar(void) {
     system("cls");
+
     printf("\nTERIMA KASIH GUYS\n#FTI\n");
 
     for (int i = 3; i >= 1; i--) {
